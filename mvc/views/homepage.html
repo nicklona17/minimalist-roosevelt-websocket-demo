@@ -1,0 +1,20 @@
+<include src="layouts/main">
+  <arg pageContent>
+    <article id="homepage">
+      <input type="hidden" id="port" name="port" value={port} />
+      <div class="box">
+        <p class="label">Client</p>
+        <p>
+          <p id="clientMessages"></p>
+          <label for="message">Message:</label>
+          <input type="text" id="message" name="message" />
+          <button type="button" id="button">Send</button>
+        </p>
+      </div>
+      <div class="box">
+        <p class="label">Server</p>
+        <p id="serverMessages"></p>
+      </div>
+    </article>
+  </arg>
+</include>

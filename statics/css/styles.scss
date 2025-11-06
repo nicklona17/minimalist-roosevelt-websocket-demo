@@ -1,0 +1,33 @@
+@use "helpers";
+
+/* global styles */
+
+@view-transition { /* enable multi-page view transitions */
+  navigation: auto;
+}
+
+body {
+  font-family: sans-serif;
+  color: #100;
+}
+
+img {
+  border: 5px #000 dotted;
+}
+
+#homepage {
+  display: flex;
+}
+
+.box {
+  width: 300px;
+  height: 150px;
+  margin: 10px;
+  padding: 20px;
+  background-color: #D3D3D3;
+}
+
+.label {
+  text-align: center;
+  margin: 0;
+}
