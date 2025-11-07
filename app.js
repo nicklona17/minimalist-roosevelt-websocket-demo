@@ -3,27 +3,33 @@ const WebSocket = require('ws')
 ;(async () => {
   const roosevelt = require('roosevelt')({
     onServerStart: async app => {
-      const appEnv = app.get('env')
-      const appName = app.get('appName')
       const logger = app.get('logger')
-      const params = app.get('params')
+      const expressSession = app.get('expressSession')
 
       try {
         const wss = new WebSocket.Server({ server: app.get('httpsServer') })
-        logger.info('🔌', `${appName} WebSocket server listening on port ${params.https.port} (${appEnv} mode) ➡️ wss://localhost:${params.https.port}`.bold)
+        logger.info('🔌', `${app.get('appName')} WebSocket server listening on port ${app.get('params').https.port} (${app.get('env')} mode) ➡️ wss://localhost:${app.get('params').https.port}`.bold)
 
-        wss.on('connection', (ws) => {
-          logger.info('🔌', 'New client connected'.bold)
+        wss.on('connection', (ws, req) => {
+          expressSession(req, {}, () => {
+            logger.info('🔌', 'New client connected'.bold)
 
-          ws.on('message', (message) => {
-            logger.log(`Received message: ${message}`.bold)
-            ws.send('Server ')
-            ws.send('received: ')
-            ws.send(message.toString())
-          })
+            if (!req?.session?.wssMessages) req.session.wssMessages = []
 
-          ws.on('close', () => {
-            logger.log('Client disconnected'.bold)
+            ws.on('message', (message) => {
+              logger.log(`Received message: ${message}`.bold)
+
+              req.session.wssMessages.push(message.toString())
+              req.session.save()
+
+              ws.send('Server ')
+              ws.send('received: ')
+              req.session.wssMessages.forEach((msg) => { ws.send(msg + ' ') })
+            })
+
+            ws.on('close', () => {
+              logger.log('Client disconnected'.bold)
+            })
           })
         })
       } catch (e) {

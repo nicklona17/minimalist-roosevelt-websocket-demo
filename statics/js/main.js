@@ -32,8 +32,9 @@ document.getElementById('button').addEventListener('click', (event) => {
   try {
     const message = document.getElementById('message').value
     if (message) {
-      socketClient.send(message)
+      document.getElementById('serverMessages').innerHTML = ''
       document.getElementById('message').value = ''
+      socketClient.send(message)
     }
   } catch {
     // fail silently
